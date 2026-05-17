@@ -1,0 +1,56 @@
+<section class="grid gap-3 border border-slate-700 bg-slate-950 p-3 lg:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.8fr)]">
+  <form class="grid gap-3 border border-slate-800 bg-slate-900 p-3" (ngSubmit)="checkin.scanTicket()">
+    <div class="flex items-center justify-between gap-3">
+      <span class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-cyan-200">
+        <lucide-icon name="scan-line" [size]="16"></lucide-icon>
+        Gate scanner
+      </span>
+      <span class="border border-cyan-300/30 px-2 py-1 font-mono text-xs font-black text-cyan-100">
+        USB / QR mock
+      </span>
+    </div>
+
+    <label class="grid gap-2">
+      <span class="text-sm font-black text-white">Ticket code or guest name</span>
+      <input
+        class="min-h-14 border border-slate-700 bg-slate-950 px-4 font-mono text-lg font-black text-white outline-none transition focus:border-cyan-300"
+        name="scannerValue"
+        placeholder="PN26-A104"
+        autocomplete="off"
+        [ngModel]="checkin.scannerValue()"
+        (ngModelChange)="checkin.setScannerValue($event)"
+      >
+    </label>
+
+    <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
+      <button class="inline-flex min-h-12 items-center justify-center gap-2 bg-cyan-300 px-5 font-black text-slate-950 transition hover:bg-cyan-200" type="submit">
+        <lucide-icon name="badge-check" [size]="18"></lucide-icon>
+        Scan in
+      </button>
+      <button class="inline-flex min-h-12 items-center justify-center border border-slate-700 bg-slate-950 px-4 font-black text-slate-200" type="button" (click)="scanDemo('PN26-A104')">
+        Demo
+      </button>
+    </div>
+  </form>
+
+  <section class="grid gap-3 border border-slate-800 bg-slate-900 p-3">
+    <label class="grid gap-2">
+      <span class="inline-flex items-center gap-2 text-sm font-black text-white">
+        <lucide-icon name="search" [size]="17"></lucide-icon>
+        Manifest search
+      </span>
+      <input
+        class="min-h-11 border border-slate-700 bg-slate-950 px-3 text-sm font-bold text-white outline-none transition focus:border-fuchsia-300"
+        placeholder="Name, company, ticket, tier"
+        [ngModel]="checkin.searchQuery()"
+        (ngModelChange)="checkin.setSearchQuery($event)"
+      >
+    </label>
+
+    <div class="grid grid-cols-3 gap-2">
+      <button class="border border-slate-700 bg-slate-950 px-2 py-2 text-xs font-black text-slate-200" type="button" (click)="checkin.setSearchQuery('VIP')">VIP</button>
+      <button class="border border-slate-700 bg-slate-950 px-2 py-2 text-xs font-black text-slate-200" type="button" (click)="checkin.setSearchQuery('Press')">Press</button>
+      <button class="border border-slate-700 bg-slate-950 px-2 py-2 text-xs font-black text-slate-200" type="button" (click)="checkin.setSearchQuery('')">Clear</button>
+    </div>
+  </section>
+</section>

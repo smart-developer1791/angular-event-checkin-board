@@ -1,0 +1,49 @@
+<aside class="grid gap-3 xl:sticky xl:top-5 xl:self-start">
+  <section class="border border-slate-700 bg-slate-950 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.28)]">
+    <div class="flex items-center justify-between gap-3">
+      <span class="grid size-11 place-items-center bg-cyan-300 text-slate-950">
+        <lucide-icon name="ticket" [size]="25"></lucide-icon>
+      </span>
+      <span class="border border-amber-300/40 px-2 py-1 text-xs font-black uppercase text-amber-200">
+        Live desk
+      </span>
+    </div>
+
+    <p class="mt-6 text-xs font-black uppercase tracking-[0.24em] text-cyan-200">Event check-in</p>
+    <h1 class="mt-2 text-4xl font-black leading-none tracking-normal text-white">
+      {{ checkin.event().name }}
+    </h1>
+    <p class="mt-3 text-sm font-semibold leading-6 text-slate-300">
+      {{ checkin.event().headline }}
+    </p>
+
+    <dl class="mt-6 grid gap-2 text-sm">
+      <div class="flex items-center justify-between border border-slate-800 bg-slate-900 px-3 py-2">
+        <dt class="inline-flex items-center gap-2 font-bold text-slate-400">
+          <lucide-icon name="map-pinned" [size]="16"></lucide-icon>
+          Venue
+        </dt>
+        <dd class="font-black text-white">{{ checkin.event().venue }}</dd>
+      </div>
+      <div class="flex items-center justify-between border border-slate-800 bg-slate-900 px-3 py-2">
+        <dt class="inline-flex items-center gap-2 font-bold text-slate-400">
+          <lucide-icon name="door-open" [size]="16"></lucide-icon>
+          Doors
+        </dt>
+        <dd class="font-black text-white">{{ checkin.event().doorsOpen }}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="border border-slate-700 bg-slate-950 p-4">
+    <p class="text-xs font-black uppercase tracking-[0.2em] text-emerald-200">Desk signal</p>
+    <div class="mt-4 flex gap-3">
+      <span class="grid size-9 shrink-0 place-items-center bg-emerald-300 text-slate-950">
+        <lucide-icon name="sparkles" [size]="19"></lucide-icon>
+      </span>
+      <p class="min-h-16 text-sm font-bold leading-6 text-slate-200" aria-live="polite">
+        {{ checkin.actionMessage() }}
+      </p>
+    </div>
+  </section>
+</aside>

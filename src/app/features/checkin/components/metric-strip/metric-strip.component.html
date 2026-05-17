@@ -1,0 +1,42 @@
+<section class="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+  <article class="border border-slate-700 bg-slate-950 p-3">
+    <span class="inline-flex items-center gap-2 text-xs font-black uppercase text-slate-400">
+      <lucide-icon name="users" [size]="15"></lucide-icon>
+      Checked in
+    </span>
+    <div class="mt-2 flex items-end justify-between gap-3">
+      <strong class="text-3xl font-black text-white">{{ checkin.stats().checkedInGuests }}</strong>
+      <span class="font-mono text-sm font-black text-cyan-200">{{ checkin.stats().progressPercent }}%</span>
+    </div>
+    <div class="mt-3 h-2 bg-slate-800">
+      <div class="h-full bg-cyan-300" [style.width.%]="checkin.stats().progressPercent"></div>
+    </div>
+  </article>
+
+  <article class="border border-slate-700 bg-slate-950 p-3">
+    <span class="inline-flex items-center gap-2 text-xs font-black uppercase text-slate-400">
+      <lucide-icon name="waves" [size]="15"></lucide-icon>
+      Waiting
+    </span>
+    <strong class="mt-2 block text-3xl font-black text-white">{{ checkin.stats().waitingGuests }}</strong>
+    <p class="mt-2 text-xs font-bold text-slate-400">Guests still outside the floor.</p>
+  </article>
+
+  <article class="border border-slate-700 bg-slate-950 p-3">
+    <span class="inline-flex items-center gap-2 text-xs font-black uppercase text-slate-400">
+      <lucide-icon name="shield-check" [size]="15"></lucide-icon>
+      VIP waiting
+    </span>
+    <strong class="mt-2 block text-3xl font-black text-amber-200">{{ checkin.stats().vipWaiting }}</strong>
+    <p class="mt-2 text-xs font-bold text-slate-400">Needs host awareness.</p>
+  </article>
+
+  <article class="border border-slate-700 bg-slate-950 p-3">
+    <span class="inline-flex items-center gap-2 text-xs font-black uppercase text-slate-400">
+      <lucide-icon name="flag" [size]="15"></lucide-icon>
+      Review
+    </span>
+    <strong class="mt-2 block text-3xl font-black text-fuchsia-200">{{ checkin.stats().flaggedGuests }}</strong>
+    <p class="mt-2 text-xs font-bold text-slate-400">Held at help desk.</p>
+  </article>
+</section>

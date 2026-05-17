@@ -1,0 +1,88 @@
+<section class="border border-slate-700 bg-slate-950 p-3">
+  <div class="mb-3 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <p class="text-xs font-black uppercase tracking-[0.2em] text-fuchsia-200">Guest manifest</p>
+      <h2 class="mt-1 text-xl font-black text-white">
+        {{ checkin.filteredAttendees().length }} visible attendees
+      </h2>
+    </div>
+    <span class="text-sm font-bold text-slate-400">
+      {{ checkin.selectedZone()?.name ?? 'All check-in desks' }}
+    </span>
+  </div>
+
+  <div class="grid gap-2">
+    @for (attendee of checkin.filteredAttendees(); track attendee.id) {
+      <article
+        class="grid gap-3 border p-3 transition lg:grid-cols-[8rem_minmax(0,1fr)_14rem]"
+        [class.border-cyan-300]="checkin.highlightedAttendeeId() === attendee.id"
+        [class.bg-slate-900]="checkin.highlightedAttendeeId() === attendee.id"
+        [class.border-slate-800]="checkin.highlightedAttendeeId() !== attendee.id"
+        [class.bg-slate-950]="checkin.highlightedAttendeeId() !== attendee.id"
+      >
+        <div>
+          <span class="block font-mono text-xs font-black text-slate-500">{{ attendee.ticketCode }}</span>
+          <span class="mt-2 inline-flex px-2 py-1 text-xs font-black" [ngClass]="statusClass(attendee.status)">
+            {{ checkin.statusLabel(attendee.status) }}
+          </span>
+        </div>
+
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="truncate text-lg font-black text-white">{{ attendee.fullName }}</h3>
+            <span class="border px-2 py-0.5 text-xs font-black" [ngClass]="tierClass(attendee.tier)">
+              {{ attendee.tier }}
+            </span>
+            @if (attendee.needsAssistance) {
+              <span class="bg-amber-200 px-2 py-0.5 text-xs font-black text-slate-950">Assist</span>
+            }
+          </div>
+          <p class="mt-1 text-sm font-bold text-slate-400">
+            {{ attendee.organization }} · {{ attendee.role }} · {{ checkin.zoneName(attendee.zoneId) }}
+          </p>
+          <p class="mt-2 text-sm font-semibold text-slate-300">{{ attendee.notes }}</p>
+        </div>
+
+        <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+          @if (attendee.status === 'pending') {
+            <button class="inline-flex min-h-10 items-center justify-center gap-2 bg-emerald-300 px-3 text-sm font-black text-slate-950" type="button" (click)="checkin.checkInAttendee(attendee.id)">
+              <lucide-icon name="check-circle-2" [size]="16"></lucide-icon>
+              Check in
+            </button>
+          } @else if (attendee.status === 'checked-in') {
+            <button class="inline-flex min-h-10 items-center justify-center gap-2 border border-slate-700 bg-slate-900 px-3 text-sm font-black text-slate-200" type="button" (click)="checkin.undoCheckin(attendee.id)">
+              <lucide-icon name="undo-2" [size]="16"></lucide-icon>
+              Undo
+            </button>
+          } @else {
+            <button class="inline-flex min-h-10 items-center justify-center gap-2 bg-amber-200 px-3 text-sm font-black text-slate-950" type="button" (click)="checkin.clearFlag(attendee.id)">
+              <lucide-icon name="shield-check" [size]="16"></lucide-icon>
+              Clear
+            </button>
+          }
+
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              class="inline-flex min-h-10 items-center justify-center gap-2 border border-slate-700 bg-slate-900 px-3 text-sm font-black text-slate-200 disabled:cursor-not-allowed disabled:opacity-40"
+              type="button"
+              [disabled]="!canPrintBadge(attendee)"
+              (click)="checkin.queueBadge(attendee.id)"
+            >
+              <lucide-icon name="printer" [size]="15"></lucide-icon>
+              Badge
+            </button>
+            <button class="inline-flex min-h-10 items-center justify-center gap-2 border border-slate-700 bg-slate-900 px-3 text-sm font-black text-slate-200" type="button" (click)="checkin.flagAttendee(attendee.id)">
+              <lucide-icon name="flag" [size]="15"></lucide-icon>
+              Flag
+            </button>
+          </div>
+        </div>
+      </article>
+    } @empty {
+      <div class="border border-dashed border-slate-700 bg-slate-900 p-6 text-center">
+        <p class="text-lg font-black text-white">No guests match this desk view.</p>
+        <p class="mt-2 text-sm font-bold text-slate-400">Clear search or switch back to all desks.</p>
+      </div>
+    }
+  </div>
+</section>

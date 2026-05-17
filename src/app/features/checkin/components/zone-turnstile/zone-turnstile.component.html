@@ -1,0 +1,52 @@
+<section class="border border-slate-700 bg-slate-950 p-3">
+  <div class="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <p class="text-xs font-black uppercase tracking-[0.2em] text-amber-200">Zone turnstiles</p>
+      <h2 class="mt-1 text-xl font-black text-white">Capacity by entry desk</h2>
+    </div>
+    <button
+      class="inline-flex min-h-10 items-center justify-center gap-2 border px-4 text-sm font-black transition"
+      type="button"
+      [class.border-cyan-300]="checkin.selectedZoneId() === 'all'"
+      [class.bg-cyan-300]="checkin.selectedZoneId() === 'all'"
+      [class.text-slate-950]="checkin.selectedZoneId() === 'all'"
+      [class.border-slate-700]="checkin.selectedZoneId() !== 'all'"
+      [class.bg-slate-900]="checkin.selectedZoneId() !== 'all'"
+      [class.text-slate-200]="checkin.selectedZoneId() !== 'all'"
+      (click)="checkin.selectZone('all')"
+    >
+      <lucide-icon name="clipboard-check" [size]="16"></lucide-icon>
+      All desks
+    </button>
+  </div>
+
+  <div class="grid gap-2 md:grid-cols-2 2xl:grid-cols-4">
+    @for (zone of checkin.zones(); track zone.id) {
+      <button
+        class="grid gap-3 border p-3 text-left transition hover:-translate-y-0.5"
+        type="button"
+        [class.border-cyan-300]="checkin.selectedZoneId() === zone.id"
+        [class.bg-slate-900]="checkin.selectedZoneId() === zone.id"
+        [class.border-slate-800]="checkin.selectedZoneId() !== zone.id"
+        [class.bg-slate-950]="checkin.selectedZoneId() !== zone.id"
+        (click)="checkin.selectZone(zone.id)"
+      >
+        <div class="flex items-center justify-between gap-3">
+          <span class="grid size-9 place-items-center text-sm font-black" [ngClass]="zone.accentClass">
+            {{ zone.shortCode }}
+          </span>
+          <span class="font-mono text-xs font-black text-slate-400">
+            {{ checkin.zoneCheckedInCount(zone.id) }}/{{ zone.capacity }}
+          </span>
+        </div>
+        <div>
+          <h3 class="font-black text-white">{{ zone.name }}</h3>
+          <p class="mt-1 text-xs font-bold uppercase tracking-[0.16em] text-slate-500">{{ zone.gate }}</p>
+        </div>
+        <div class="h-2 bg-slate-800">
+          <div class="h-full bg-emerald-300" [style.width.%]="checkin.zoneCapacityPercent(zone.id)"></div>
+        </div>
+      </button>
+    }
+  </div>
+</section>
